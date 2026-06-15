@@ -1,0 +1,29 @@
+name: Build Keyboard Firmware
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/sekigon-gonnoc/rivkey-action:main
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build Firmware
+        run: |
+          rivkey build rivkey.json
+
+      - name: Upload Firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: rivkey-firmware
+          path: |
+            *.hex
+            *.bin
+            *.uf2
